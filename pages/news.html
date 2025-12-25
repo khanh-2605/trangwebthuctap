@@ -1,43 +1,399 @@
 <!DOCTYPE html>
 <html lang="vi">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Tin Tức</title>
-        <!-- ICON -->
-        <link
-            rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        />
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tin Tức - TM Hitech</title>
 
-        <!-- FAVICON -->
-        <link rel="shortcut icon" href="../assets/img/logo.jpg" />
+    <!-- ICON -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-        <!-- GOOGLE FONT -->
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-            rel="stylesheet"
-        />
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
 
-        <!-- RESET CSS (luôn đầu tiên) -->
-        <link rel="stylesheet" href="../assets/css/resets.css" />
+    <!-- RESET & BASE -->
+    <link rel="stylesheet" href="../assets/css/resets.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/main.css" />
 
-        <!-- BASE / COMMON STYLE -->
-        <link rel="stylesheet" href="../assets/css/base.css" />
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8f8f8;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 1200px;
+            max-width: 96%;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        .breadcrumb {
+            padding: 10px 0;
+            font-size: 14px;
+            color: #666;
+        }
+        .breadcrumb a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        .breadcrumb span {
+            color: #333;
+        }
 
-        <!-- MAIN (layout, header, footer, nav...) -->
-        <link rel="stylesheet" href="../assets/css/main.css" />
-    </head>
-    <body>
-        <main class="app">
-            <div id="header-include"></div>
-            <aside class="content-right" id="sidebar-include"></aside>
+        /* Layout 2 cột */
+        .content {
+            display: flex;
+            gap: 30px;
+        }
+        .content-left {
+            flex: 3;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .content-right {
+            flex: 1;
+        }
 
-            <div id="footer-include"></div>
-        </main>
+        /* Tiêu đề TIN TỨC */
+        .content-left h2 {
+            font-size: 28px;
+            color: #003366;
+            margin-bottom: 30px;
+            font-weight: 600;
+            border-bottom: 3px solid #003366;
+            padding-bottom: 10px;
+        }
 
-        <script src="../assets/js/layout.js"></script>
-    </body>
+        /* ==================== CẢ HAI LOẠI TIN - CẤU TRÚC CHUNG ==================== */
+        .featured-project,
+        .featured-project1 {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            align-items: flex-start;
+            position: relative; /* Để hỗ trợ nếu cần absolute, nhưng không dùng */
+        }
+
+        /* Hình ảnh chung */
+        .featured-project img {
+            width: 40%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        /* Tin nhỏ hơn - featured-project1 */
+        .featured-project1 {
+            margin-bottom: 35px;
+            padding: 15px;
+            background-color: #f8fbff;
+            border-radius: 8px;
+            border-left: 4px solid #0066cc;
+        }
+        .featured-project1 img {
+            width: 25%;
+            max-height: 180px;
+            height: auto;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+        .featured-project1 .featured-text p {
+            font-size: 14.5px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* ==================== PHẦN THÔNG TIN - ĐẨY NÚT XUỐNG DƯỚI CÙNG ==================== */
+        .featured-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%; /* Quan trọng: đảm bảo chiếm hết chiều cao của khối cha */
+        }
+
+        .featured-text {
+            flex-grow: 1; /* Văn bản chiếm hết không gian còn lại */
+        }
+
+        .featured-text p {
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 0; /* Không margin bottom để nút sát dưới */
+        }
+
+        /* Nút CHI TIẾT - luôn ở góc dưới bên phải */
+        .featured-button {
+            text-align: right;
+            margin-top: 20px; /* Khoảng cách cố định với văn bản */
+        }
+
+        .featured-button a {
+            display: inline-block;
+            background: #003366;
+            color: #fff;
+            padding: 10px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: background 0.3s;
+        }
+
+        .featured-button a:hover {
+            background: #002244;
+        }
+
+        /* Pagination */
+        .pagination {
+            text-align: center;
+            margin: 40px 0;
+        }
+        .pagination a {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            line-height: 35px;
+            margin: 0 5px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            color: #333;
+            text-decoration: none;
+        }
+        .pagination a.active {
+            background: #003366;
+            color: #fff;
+            border-color: #003366;
+        }
+        /* Tiêu đề tin tức lớn, đậm, màu đen */
+.news-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #000000;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+/* Ngày tháng - giữ kiểu cũ nhưng rõ hơn */
+.news-date {
+    font-size: 14px;
+    color: #999;
+}
+
+/* Tăng nhẹ kích thước chữ nội dung mô tả cho đẹp hơn */
+.featured-project .featured-text p {
+    font-size: 16.5px;
+    line-height: 1.7;
+    color: #444;
+}
+
+/* Nếu bạn cũng muốn áp dụng tương tự cho featured-project1 (tin nhỏ) */
+.featured-project1 .news-title {
+    font-size: 18px; /* Nhỏ hơn một chút so với tin lớn */
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 8px;
+}
+
+.featured-project1 .featured-text p {
+    font-size: 15px;
+}
+
+        /* Header spacer */
+        .header-spacer {
+            height: 120px;
+        }
+
+        /* BANNER */
+        .banner {
+            position: relative;
+            height: 400px;
+            background: url('../assets/img/bacsi.jpg') center bottom / cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .banner-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .banner {
+                height: 350px;
+            }
+            .header-spacer {
+                height: 80px;
+            }
+            .content {
+                flex-direction: column;
+            }
+            .featured-project,
+            .featured-project1 {
+                flex-direction: column;
+            }
+            .featured-project img,
+            .featured-project1 img {
+                width: 100%;
+                max-height: none;
+            }
+            .featured-button {
+                text-align: left;
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="main">
+        <div id="header-include"></div>
+        <div class="header-spacer"></div>
+
+        <!-- BANNER -->
+        <section class="banner">
+            <div class="banner-overlay"></div>
+        </section>
+
+        <!-- Container -->
+        <div class="container">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="#">Trang chủ</a> / <span>Tin Tức</span>
+            </div>
+
+            <!-- Nội dung chính -->
+            <section class="content">
+                <!-- LEFT -->
+                <div class="content-left">
+                    <h2>TIN TỨC</h2>
+
+                    <div class="featured-project">
+    <img src="../assets/img/new-1.png" alt="">
+    <div class="featured-info">
+        <div class="featured-text">
+            <p>
+                <!-- Tiêu đề lớn, đậm, màu đen -->
+                <div class="news-title">
+                    KHI BỊ NHỒI MÁU CƠ TIM, BẠN CHỈ CÓ 10 GIÂY ĐỂ TỰ CỨU LẤY MÌNH
+                </div>
+                
+                <!-- Ngày tháng -->
+                <span class="news-date">@23-02-2018</span>
+                
+                <br><br>
+                
+                <!-- Nội dung mô tả - chữ lớn hơn một chút -->
+                Bạn cảm thấy trong ngực có một luồng đau nhói, hơn thế nữa nó bắt đầu lan nhanh đến cánh tay và cằm. 
+                Ngay lúc này, muốn đến bệnh viện gần nhất vẫn còn một đoạn nữa. Tệ hại hơn là điều kiện đường xá quá kém, 
+                bản thân bạn cũng không biết cầm cự được bao xa? Làm sao đây? Trước đó bạn đã được đào tạo CPR hồi sức tim phổi...
+            </p>
+        </div>
+        <div class="featured-button">
+            <a href="#">CHI TIẾT →</a>
+        </div>
+    </div>
+</div>
+                    <!-- Tin nhỏ hơn - vẫn giữ nguyên vị trí tốt -->
+                    <div class="featured-project1">
+                        <img src="../assets/img/new-2.png" alt="">
+                        <div class="featured-info">
+                            <div class="featured-text">
+                                <p>
+                                    <b>KHI BỊ NHỒI MÁU CƠ TIM, BẠN CHỈ CÓ 10 GIÂY ĐỂ TỰ CỨU LẤY MÌNH</b><br>
+                                    <span class="news-date">@23-02-2018</span><br><br>
+                                    Bạn cảm thấy trong ngực có một luồng đau nhói, hơn thế nữa nó bắt đầu lan nhanh đến cánh tay và cằm...
+                                </p>
+                            </div>
+                            <div class="featured-button">
+                                <a href="#">CHI TIẾT →</a>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- Tin nhỏ hơn - vẫn giữ nguyên vị trí tốt -->
+                    <div class="featured-project1">
+                        <img src="../assets/img/taptheduc.jpg" alt="">
+                        <div class="featured-info">
+                            <div class="featured-text">
+                                <p>
+                                    <b>KHI BỊ NHỒI MÁU CƠ TIM, BẠN CHỈ CÓ 10 GIÂY ĐỂ TỰ CỨU LẤY MÌNH</b><br>
+                                    <span class="news-date">@23-02-2018</span><br><br>
+                                    Bạn cảm thấy trong ngực có một luồng đau nhói, hơn thế nữa nó bắt đầu lan nhanh đến cánh tay và cằm...
+                                </p>
+                            </div>
+                            <div class="featured-button">
+                                <a href="#">CHI TIẾT →</a>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- Tin nhỏ hơn - vẫn giữ nguyên vị trí tốt -->
+                    <div class="featured-project1">
+                        <img src="../assets/img/loikhuyen.jpg" alt="">
+                        <div class="featured-info">
+                            <div class="featured-text">
+                                <p>
+                                    <b>KHI BỊ NHỒI MÁU CƠ TIM, BẠN CHỈ CÓ 10 GIÂY ĐỂ TỰ CỨU LẤY MÌNH</b><br>
+                                    <span class="news-date">@23-02-2018</span><br><br>
+                                    Bạn cảm thấy trong ngực có một luồng đau nhói, hơn thế nữa nó bắt đầu lan nhanh đến cánh tay và cằm...
+                                </p>
+                            </div>
+                            <div class="featured-button">
+                                <a href="#">CHI TIẾT →</a>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- Tin nhỏ hơn - vẫn giữ nguyên vị trí tốt -->
+                    <div class="featured-project1">
+                        <img src="../assets/img/stress.jpg" alt="">
+                        <div class="featured-info">
+                            <div class="featured-text">
+                                <p>
+                                    <b>KHI BỊ NHỒI MÁU CƠ TIM, BẠN CHỈ CÓ 10 GIÂY ĐỂ TỰ CỨU LẤY MÌNH</b><br>
+                                    <span class="news-date">@23-02-2018</span><br><br>
+                                    Bạn cảm thấy trong ngực có một luồng đau nhói, hơn thế nữa nó bắt đầu lan nhanh đến cánh tay và cằm...
+                                </p>
+                            </div>
+                            <div class="featured-button">
+                                <a href="#">CHI TIẾT →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <a href="#" class="active">1</a>
+                        <a href="#">2</a>
+                        <a href="#">3</a>
+                        <a href="#">4</a>
+                        <a href="#">5</a>
+                        <a href="#">6</a>
+                        <a href="#">7</a>
+                        <a href="#">8</a>
+                        <a href="#">>></a>
+                    </div>
+                </div>
+
+                <!-- RIGHT - Sidebar -->
+                <aside class="content-right" id="sidebar-include"></aside>
+            </section>
+        </div>
+
+        <div id="footer-include"></div>
+    </main>
+
+    <script src="../assets/js/layout.js"></script>
+</body>
 </html>

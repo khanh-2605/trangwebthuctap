@@ -1,121 +1,215 @@
 <!DOCTYPE html>
 <html lang="vi">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Document</title>
-        <!-- ICON -->
-        <link
-            rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        />
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dịch Vụ - TM Hitech</title>
 
-        <!-- FAVICON -->
-        <link rel="shortcut icon" href="../assets/img/logo.jpg" />
+    <!-- Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-        <!-- GOOGLE FONT -->
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-            rel="stylesheet"
-        />
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-        <!-- RESET CSS (luôn đầu tiên) -->
-        <link rel="stylesheet" href="../assets/css/resets.css" />
+    <!-- CSS chính -->
+    <link rel="stylesheet" href="../assets/css/resets.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/main.css" />
 
-        <!-- BASE / COMMON STYLE -->
-        <link rel="stylesheet" href="../assets/css/base.css" />
+    <style>
+        /* ====================== COMMON ====================== */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8f8f8;
+            margin: 0;
+            padding: 0;
+        }
 
-        <!-- MAIN (layout, header, footer, nav...) -->
-        <link rel="stylesheet" href="../assets/css/main.css" />
-    </head>
-    <body>
-        <main class="main">
-            <div id="header-include"></div>
-            <!-- SERVICE PAGE BANNER -->
-            <section class="sv-banner">
-                <img
-                    src="../assets/img/logoabout.jpg"
-                    alt="Service Banner"
-                    class="sv-banner-img"
-                />
-            </section>
+        .container {
+            max-width: 1200px;
+            width: 96%;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
 
-            <!-- SERVICE BREADCRUMB -->
-            <div class="sv-breadcrumb">
-                <a href="#">Trang chủ</a> / <span>Dịch vụ</span>
+        .breadcrumb {
+            padding: 10px 0;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .breadcrumb a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .content {
+            display: flex;
+            gap: 30px;
+        }
+
+        .content-left {
+            flex: 3;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .content-right {
+            flex: 1;
+        }
+
+        .content-left h2 {
+            font-size: 28px;
+            color: #003366;
+            margin-bottom: 30px;
+            font-weight: 600;
+            border-bottom: 3px solid #003366;
+            padding-bottom: 10px;
+        }
+
+        .section-title {
+            color: #0056b3;
+            font-size: 20px;
+            font-weight: 600;
+            margin: 35px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #0056b3;
+            display: inline-block;
+        }
+
+        .intro-text,
+        .content-text {
+            font-size: 16px;
+            color: #444;
+            line-height: 1.7;
+            text-align: justify;
+            margin-bottom: 25px;
+        }
+
+        .highlight-box {
+            background-color: #f0f5ff;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #0056b3;
+            margin: 30px 0;
+            font-size: 16px;
+            color: #333;
+            text-align: justify;
+            line-height: 1.7;
+        }
+
+        .image-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .image-container img {
+            max-width: 70%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* ====================== BANNER ====================== */
+        .banner {
+            position: relative;
+            height: 500px; /* Tăng chiều cao để hiển thị đầy đủ hơn */
+            background: url('../assets/img/battay.jpg') center top / cover no-repeat; /* Quan trọng: top thay vì center */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .banner-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .header-spacer {
+            height: 120px; /* Điều chỉnh nếu header thực tế khác */
+        }
+
+        /* ====================== RESPONSIVE ====================== */
+        @media (max-width: 1024px) {
+            .banner {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .banner {
+                height: 300px;
+                background-position: center center; /* Trên mobile có thể chấp nhận crop giữa */
+            }
+
+            .content {
+                flex-direction: column;
+            }
+
+            .header-spacer {
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="main">
+        <div id="header-include"></div>
+        <div class="header-spacer"></div>
+
+        <!-- Banner -->
+        <section class="banner">
+            <div class="banner-overlay"></div>
+        </section>
+
+        <div class="container">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="#">Trang chủ</a> / <span>Dịch Vụ</span>
             </div>
 
-            <!-- SERVICE MAIN CONTENT -->
-            <section class="sv-wrapper">
-                <!-- LEFT CONTENT -->
-                <div class="sv-main">
-                    <h2 class="sv-title">DỊCH VỤ</h2>
+            <!-- Nội dung chính -->
+            <section class="content">
+                <!-- Nội dung bên trái -->
+                <div class="content-left">
+                    <h2>DỊCH VỤ</h2>
 
-                    <p class="sv-text">
-                        Với đội ngũ chuyên gia có kinh nghiệm hơn 10 năm tham
-                        gia các dự án đầu tư mua sắm trang thiết bị y tế, TM
-                        Hitech đảm bảo sẽ đưa ra những tư vấn hữu ích cho dự án
-                        của bạn.
-                    </p>
-
-                    <p class="sv-text">
-                        Trong bối cảnh thị trường rộng mở như hiện nay, có rất
-                        nhiều dòng thiết bị y tế với giá cả và chất lượng khác
-                        nhau để khách hàng lựa chọn. Điều này đôi khi khiến việc
-                        quyết định đầu tư trở nên khó khăn.
-                    </p>
-
-                    <p class="sv-text">
-                        Kinh nghiệm lâu năm trong ngành thiết bị y tế, TM Hitech
-                        tự tin có thể hỗ trợ khách hàng thiết kế tổng thể dự án,
-                        xây dựng cấu hình chi tiết các dòng thiết bị phù hợp cho
-                        bệnh viện hay phòng khám.
-                    </p>
-
-                    <div class="sv-image-block">
-                        <img
-                            src="../assets/img/service.jpg"
-                            alt="Service Image"
-                        />
+                    <div class="intro-text">
+                        <b>Với đội ngũ chuyên gia có kinh nghiệm hơn 10 năm tham gia các dự án đầu tư mua sắm trang thiết bị y tế, TM Hitech đảm bảo sẽ đưa ra những tư vấn hữu ích cho dự án của bạn. Chúng tôi cam kết tư vấn miễn phí trong toàn bộ dự án với mục tiêu tạo sự tin tưởng và mối liên hệ tốt với khách hàng.</b>
+                        <br><br>
+                        Trong bối cảnh thị trường rộng mở như hiện nay, có rất nhiều dòng thiết bị y tế với giá cả và chất lượng khác nhau để khách hàng lựa chọn. Điều này đôi khi làm khó cho các quyết định đầu tư của khách hàng.<br><br>
+                        Kinh nghiệm lâu năm trong ngành thiết bị y tế, TM Hitech tự tin có thể hỗ trợ khách hàng thiết kế tổng thể dự án, xây dựng cấu hình chi tiết các dòng thiết bị sử dụng cho bệnh viện hay phòng khám của bạn.
+                    </div>
+                    <div class="image-container">
+                        <img src="../assets/img/like.jpg" alt="Đội ngũ chuyên gia">
                     </div>
 
-                    <h3 class="sv-subtitle">Dịch vụ trong bảo hành</h3>
+                    <h2 class="section-title">Dịch vụ trong bảo hành</h2>
+                    <div class="content-text">
+                        Tất cả các thiết bị Công ty cung cấp đều được bảo hành đúng theo đúng tiêu chuẩn và cam kết của nhà sản xuất. Đội ngũ kỹ sư của Công ty giàu kinh nghiệm được cử đi tập huấn và đào tạo hàng năm ở nước ngoài theo các khóa tập huấn của hãng Đại diện, nhà sản xuất... Chúng tôi hy vọng đáp ứng được yêu cầu của quý khách hàng.<br><br>
+                        Bất cứ lúc nào trong thời gian ngắn nhất, nhân viên ký thuật sẽ có mặt theo yêu cầu của khách hàng để chỉ dẫn thêm những vấn đề liên quan đến kĩ thuật của máy hoặc xử lý những sự cố bất thường. 
+                    </div>
 
-                    <p class="sv-text">
-                        Tất cả các thiết bị Công ty cung cấp đều được bảo hành
-                        đảm bảo theo đúng tiêu chuẩn và cam kết của nhà sản
-                        xuất.
-                    </p>
-
-                    <p class="sv-text">
-                        Đội ngũ kỹ sư của Công ty giàu kinh nghiệm, được cử đi
-                        tập huấn và đào tạo hàng năm ở nước ngoài theo các khóa
-                        tập huấn của Hãng.
-                    </p>
-
-                    <h3 class="sv-subtitle">Dịch vụ sau bảo hành</h3>
-
-                    <p class="sv-text">
-                        Kiểm tra định kỳ lâu dài cho tất cả các thiết bị do Công
-                        ty cung cấp.
-                    </p>
-
-                    <p class="sv-text">
-                        Với kinh nghiệm và uy tín của mình, TM Hitech luôn cam
-                        kết hoàn thành tốt nhất các yêu cầu về cung cấp, lắp đặt
-                        và tư vấn kỹ thuật.
-                    </p>
+                    <h2 class="section-title">Dịch vụ sau bảo hành</h2>
+                    <div class="content-text">
+                        Kiểm tra định kỳ theo yêu cầu của các thiết bị do Công ty cung cấp.<br>
+                        Sẵn sàng ký hợp đồng bảo trì dài hạn với khách hàng có yêu cầu gói cá nhân hóa với giá cạnh tranh trên thị trường.<br>
+                        Với kinh nghiệm & sự tận tâm, chúng tôi luôn mong muốn mang đến cho quý khách các yêu cầu và mong muốn đáp ứng được & hướng dẫn, truyền cho các khách hàng.
+                    </div>
                 </div>
-
-                <!-- RIGHT SIDEBAR -->
+                <!-- Sidebar bên phải -->
                 <aside class="content-right" id="sidebar-include"></aside>
             </section>
+        </div>
 
-            <div id="footer-include"></div>
-        </main>
+        <div id="footer-include"></div>
+    </main>
 
-        <script src="../assets/js/layout.js"></script>
-    </body>
+    <script src="../assets/js/layout.js"></script>
+</body>
 </html>
