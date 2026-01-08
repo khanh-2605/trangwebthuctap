@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ứng Tuyển: Kỹ sư Bảo trì Thiết bị Y Tế - TM Hitech</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fa;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px 20px;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .logo img {
+            height: 80px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        .header-text h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        .header-text p {
+            font-size: 1.2em;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #007bff;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        .intro {
+            text-align: center;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+            color: #555;
+        }
+
+        form {
+            display: grid;
+            gap: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="file"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .required {
+            color: red;
+        }
+
+        .error {
+            color: #d32f2f;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .submit-button {
+            background-color: #28a745;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(40,167,69,0.3);
+            transition: all 0.3s;
+            margin: 20px auto;
+            display: block;
+        }
+
+        .submit-button:hover {
+            background-color: #218838;
+            transform: translateY(-3px);
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 30px;
+            border-radius: 12px;
+            font-size: 1.4em;
+            margin-top: 30px;
+            border: 2px solid #4caf50;
+        }
+
+        .note {
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #007bff;
+            color: white;
+            margin-top: 60px;
+        }
+
+        .back-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 20px;
+            }
+            .header-text h1 {
+                font-size: 2em;
+            }
+            .back-button {
+                bottom: 20px;
+                right: 20px;
+                padding: 10px 16px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="/assets/img/logo.png" alt="Logo Công ty TM Hitech">
+            </div>
+            <div class="header-text">
+                <h1>Ứng Tuyển Việc Làm</h1>
+                <p>Công ty Cổ phần Thiết bị Công nghệ Cao TM</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Form Ứng Tuyển Vị Trí<br>Kỹ Sư Bảo Trì Thiết Bị Y Tế</h1>
+        <p class="intro">Vui lòng điền đầy đủ thông tin dưới đây. Chúng tôi sẽ liên hệ với bạn trong thời gian sớm nhất!</p>
+
+        <form id="applyForm" novalidate>
+            <div>
+                <label for="fullname">Họ và Tên <span class="required">*</span></label>
+                <input type="text" id="fullname" name="fullname" required placeholder="Nguyễn Văn A">
+                <div class="error" id="fullnameError">Vui lòng nhập họ và tên.</div>
+            </div>
+
+            <div>
+                <label for="email">Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required placeholder="example@gmail.com">
+                <div class="error" id="emailError">Vui lòng nhập email hợp lệ (ví dụ: example@gmail.com).</div>
+            </div>
+
+            <div>
+                <label for="phone">Số Điện Thoại <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" required placeholder="0901234567">
+                <div class="error" id="phoneError">Số điện thoại phải bắt đầu bằng 0 và đúng 10 chữ số.</div>
+            </div>
+
+            <div>
+                <label for="position">Vị Trí Ứng Tuyển</label>
+                <input type="text" id="position" name="position" value="Kỹ sư Bảo trì Thiết bị Y Tế" readonly>
+            </div>
+
+            <div>
+                <label for="cv">Tải Lên CV (PDF, Word) <span class="required">*</span></label>
+                <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" required>
+                <div class="error" id="cvError">Vui lòng tải lên file CV.</div>
+            </div>
+
+            <div>
+                <label for="coverletter">Thư Ứng Tuyển / Giới Thiệu Bản Thân</label>
+                <textarea id="coverletter" name="coverletter" placeholder="Hãy giới thiệu ngắn gọn về kinh nghiệm bảo trì thiết bị y tế và lý do bạn phù hợp với vị trí này..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-button">GỬI ĐƠN ỨNG TUYỂN</button>
+
+            <!-- Thông báo thành công -->
+            <div class="success-message" id="successMessage">
+                <strong>Đơn Ứng Tuyển Đã Được Gửi Thành Công!</strong><br><br>
+                Cảm ơn bạn đã quan tâm đến vị trí tại TM Hitech.<br>
+                Chúng tôi sẽ xem xét hồ sơ và liên hệ với bạn trong thời gian sớm nhất.
+            </div>
+
+            <p class="note">
+                * Thông tin của bạn sẽ được bảo mật và chỉ sử dụng cho mục đích tuyển dụng.<br>
+                Hoặc gửi CV trực tiếp về email: <strong>tuyendung@tmhitech.com.vn</strong> với tiêu đề "[Ứng tuyển Kỹ sư Bảo trì - Họ tên]"
+            </p>
+        </form>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 - Công ty Cổ phần Thiết bị Công nghệ Cao TM. All rights reserved.</p>
+    </footer>
+
+    <!-- Nút Quay lại trang tuyển dụng -->
+    <a href="recruitment.html" class="back-button" title="Quay lại trang tuyển dụng">
+        <span>← Quay lại</span>
+    </a>
+
+    <script>
+        const form = document.getElementById('applyForm');
+        const successMessage = document.getElementById('successMessage');
+
+        // Hàm hiển thị lỗi
+        function showError(inputId, errorId, message) {
+            document.getElementById(errorId).textContent = message;
+            document.getElementById(errorId).style.display = 'block';
+            document.getElementById(inputId).style.borderColor = '#d32f2f';
+        }
+
+        // Hàm ẩn lỗi
+        function hideError(inputId, errorId) {
+            document.getElementById(errorId).style.display = 'none';
+            document.getElementById(inputId).style.borderColor = '#ccc';
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Ngăn reload trang
+
+            let hasError = false;
+
+            // Reset lỗi
+            hideError('fullname', 'fullnameError');
+            hideError('email', 'emailError');
+            hideError('phone', 'phoneError');
+            hideError('cv', 'cvError');
+
+            // Kiểm tra Họ tên
+            const fullname = document.getElementById('fullname').value.trim();
+            if (!fullname) {
+                showError('fullname', 'fullnameError', 'Vui lòng nhập họ và tên.');
+                hasError = true;
+            }
+
+            // Kiểm tra Email
+            const email = document.getElementById('email').value.trim();
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (!email || !emailRegex.test(email)) {
+                showError('email', 'emailError', 'Vui lòng nhập email hợp lệ (ví dụ: example@gmail.com).');
+                hasError = true;
+            }
+
+            // Kiểm tra Số điện thoại
+            const phone = document.getElementById('phone').value.trim();
+            const phoneRegex = /^0[0-9]{9}$/;
+            if (!phone || !phoneRegex.test(phone)) {
+                showError('phone', 'phoneError', 'Số điện thoại phải bắt đầu bằng 0 và đúng 10 chữ số.');
+                hasError = true;
+            }
+
+            // Kiểm tra CV
+            const cv = document.getElementById('cv').files.length;
+            if (cv === 0) {
+                showError('cv', 'cvError', 'Vui lòng tải lên file CV.');
+                hasError = true;
+            }
+
+            // Nếu không có lỗi → hiển thị thông báo thành công và reset form
+            if (!hasError) {
+                successMessage.style.display = 'block';
+
+                // Reset form về trạng thái trống
+                form.reset();
+
+                // Reset viền input
+                document.getElementById('fullname').style.borderColor = '#ccc';
+                document.getElementById('email').style.borderColor = '#ccc';
+                document.getElementById('phone').style.borderColor = '#ccc';
+                document.getElementById('cv').style.borderColor = '#ccc';
+
+                // Cuộn nhẹ đến thông báo thành công
+                successMessage.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    </script>
+
+</body>
+</html>

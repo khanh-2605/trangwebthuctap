@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sản Phẩm - Công Ty Cổ Phần Thiết Bị Công Nghệ Cao TM</title>
+
+    <!-- ICON -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- FAVICON -->
+    <link rel="shortcut icon" href="./assets/img/logo.png" />
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/resets.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    
+    <!-- CSS bổ sung cho trang sản phẩm -->
+    <style>
+        /* Banner trang sản phẩm */
+        .product-page-banner {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        .product-page-banner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 51, 102, 0.7);
+            z-index: 1;
+        }
+        .product-page-banner img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        .banner-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .banner-content p {
+            font-size: 20px;
+            line-height: 1.6;
+        }
+
+        /* Tiêu đề phần */
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: #003366;
+            margin: 80px 0 60px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            width: 100px;
+            height: 4px;
+            background: #ff6600;
+            display: block;
+            margin: 20px auto 0;
+        }
+
+        /* Grid danh mục sản phẩm */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            padding: 0 20px;
+            max-width: 1400px;
+            margin: 0 auto 100px;
+        }
+
+        .cat-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+        .cat-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .cat-card-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        .cat-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .cat-card:hover .cat-card-img img {
+            transform: scale(1.1);
+        }
+        .cat-card-info {
+            padding: 30px 20px;
+        }
+        .cat-card-info h3 {
+            font-size: 24px;
+            color: #003366;
+            margin-bottom: 15px;
+        }
+        .cat-card-info p {
+            color: #555;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        .cat-card .btn-more {
+            display: inline-block;
+            background: #ff6600;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .cat-card .btn-more:hover {
+            background: #e55a00;
+            transform: scale(1.05);
+        }
+        .cat-card .btn-more i {
+            margin-left: 10px;
+        }
+        .back-button {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #ff6600;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        z-index: 1000;
+        text-decoration: none;
+    }
+    .back-button:hover {
+        background: #e55a00;
+        transform: scale(1.1);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+    .back-button i {
+        margin-left: -2px; /* Căn chỉnh nhẹ cho mũi tên đẹp hơn */
+    }
+    </style>
+</head>
+<body>
+    <main id="app">
+        <div id="header-include"></div>
+
+        <div class="container">
+            <!-- Banner trang sản phẩm -->
+            <section class="product-page-banner">
+                <img src="/assets/img/logo.png" alt="Thiết bị y tế cao cấp">
+                <div class="banner-content">
+                    <h1>SẢN PHẨM THIẾT BỊ Y TẾ</h1>
+                    <p>Công ty chúng tôi cung cấp các thiết bị y tế hiện đại, chất lượng cao từ các hãng hàng đầu thế giới như HEYER (Đức), SIEMENS Healthineers (Đức), PHILIPS (Hà Lan), DARAY (Anh),...</p>
+                </div>
+            </section>
+
+            <!-- Danh mục sản phẩm -->
+            <section class="product-categories">
+                <h2 class="section-title">DANH MỤC SẢN PHẨM</h2>
+
+                <div class="categories-grid">
+                    <!-- 1. Chẩn đoán hình ảnh -->
+                    <div class="cat-card">
+                        <div class="cat-card-img">
+                            <img src="https://i0.wp.com/meditronic.com.vn/wp-content/uploads/2023/07/OEC-One-Brivo.png?resize=600%2C604&ssl=1" alt="Chẩn đoán hình ảnh">
+                        </div>
+                        <div class="cat-card-info">
+                            <h3>CHẨN ĐOÁN HÌNH ẢNH</h3>
+                            <p>Máy chụp X-Quang, Máy siêu âm, Máy CT Scanner, MRI, Máy chụp nhũ ảnh...</p>
+                            <a href="/sanpham/chandoanhinhanh.html" class="btn-more">Xem chi tiết <i class="fa-solid fa-angle-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 2. Thăm dò chức năng -->
+                    <div class="cat-card">
+                        <div class="cat-card-img">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQy4fp_Mr52pPbeBO7BIiN9pSKZwU5dvanuMw&s" alt="Thăm dò chức năng">
+                        </div>
+                        <div class="cat-card-info">
+                            <h3>THĂM DÒ CHỨC NĂNG</h3>
+                            <p>Máy điện tim, Máy điện não, Máy đo chức năng hô hấp, Máy nội soi...</p>
+                            <a href="/sanpham/thietbinoi.html" class="btn-more">Xem chi tiết <i class="fa-solid fa-angle-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 3. Cấp cứu hồi sức tích cực -->
+                    <div class="cat-card">
+                        <div class="cat-card-img">
+                            <img src="https://truongthuyltd.com/uploads/2060387959_05.jpg" alt="Cấp cứu hồi sức">
+                        </div>
+                        <div class="cat-card-info">
+                            <h3>CẤP CỨU HỒI SỨC TÍCH CỰC</h3>
+                            <p>Monitor bệnh nhân, Máy thở, Máy sốc tim, Máy truyền dịch...</p>
+                            <a href="/sanpham/hoisuccapcuu.html" class="btn-more">Xem chi tiết <i class="fa-solid fa-angle-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 4. Thiết bị phòng mổ -->
+                    <div class="cat-card">
+                        <div class="cat-card-img">
+                            <img src="https://www.yth.vn/wp-content/uploads/2023/11/nguon-goc-thiet-bi-phong-mo.jpg" alt="Thiết bị phòng mổ">
+                        </div>
+                        <div class="cat-card-info">
+                            <h3>THIẾT BỊ PHÒNG MỔ</h3>
+                            <p>Đèn mổ, Bàn mổ, Máy gây mê kèm thở, Dao mổ điện...</p>
+                            <a href="/sanpham/tbiphongmo.html" class="btn-more">Xem chi tiết <i class="fa-solid fa-angle-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 5. Thiết bị nhi sản khoa -->
+                    <div class="cat-card">
+                        <div class="cat-card-img">
+                            <img src="https://meditop.com.vn/uploads/images/danh-muc-san-pham/khoa-san/san-khoa/thiet-bi-san-khoa-mdt-21.jpg" alt="Thiết bị nhi sản khoa">
+                        </div>
+                        <div class="cat-card-info">
+                            <h3>THIẾT BỊ NHI SẢN KHOA</h3>
+                            <p>Lồng ấp trẻ sơ sinh, Máy thở trẻ em, Bàn khám sản khoa, Monitor thai nhi...</p>
+                            <a href="/sanpham/tbitresosinh.html" class="btn-more">Xem chi tiết <i class="fa-solid fa-angle-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 6. Thiết bị y tế khác -->
+                    <div class="cat-card">
+                        <div class="cat-card-img">
+                            <img src="https://dms.gov.vn/documents/48568/0/09.5.23.jpg/ea8f3de6-284b-4acd-ba56-e9263531d7cb" alt="Thiết bị y tế khác">
+                        </div>
+                        <div class="cat-card-info">
+                            <h3>THIẾT BỊ Y TẾ KHÁC</h3>
+                            <p>Đèn phẫu thuật di động, Máy vật lý trị liệu, Thiết bị phục hồi chức năng, Dụng cụ tiêu hao...</p>
+                            <a href="/sanpham/thietbikhac.html" class="btn-more">Xem chi tiết <i class="fa-solid fa-angle-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <a href="http://127.0.0.1:5501/index.html" class="back-button" aria-label="Quay lại trang chủ">
+            <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            
+        </div>
+
+        <div id="footer-include"></div>
+    </main>
+
+    <script src="./assets/js/layout.js"></script>
+</body>
+</html>

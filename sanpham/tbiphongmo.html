@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiết Bị Phòng Mổ - TM Hitech</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fa;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Header với logo */
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px 20px;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .logo img {
+            height: 80px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        .header-text {
+            text-align: left;
+            flex: 1;
+        }
+
+        .header-text h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        .header-text p {
+            font-size: 1.2em;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        /* Container các card */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card h2 {
+            color: #007bff;
+            margin-top: 0;
+        }
+
+        .card ul {
+            padding-left: 20px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #007bff;
+            color: white;
+            margin-top: 40px;
+        }
+
+        /* Nút Quay lại cố định */
+        .back-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .header-text {
+                text-align: center;
+            }
+            .header-text h1 {
+                font-size: 2em;
+            }
+            .logo img {
+                height: 60px;
+            }
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .back-button {
+                bottom: 20px;
+                right: 20px;
+                padding: 10px 16px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="https://via.placeholder.com/200x80/007bff/ffffff?text=TM+Hitech+Logo" 
+                     alt="Logo Công ty TM Hitech">
+                <!-- Thay bằng logo thật khi có: src="đường_dẫn_logo_thật.png" -->
+            </div>
+            <div class="header-text">
+                <h1>Thiết Bị Phòng Mổ</h1>
+                <p>Các thiết bị hiện đại hỗ trợ phẫu thuật an toàn và chính xác</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <div class="container">
+
+        <!-- Máy gây mê kèm thở -->
+        <div class="card">
+            <img src="https://tamanhhospital.vn/wp-content/uploads/2025/07/may-gay-me-01.jpg" alt="Máy gây mê kèm thở">
+            <div class="card-content">
+                <h2>Máy Gây Mê Kèm Thở (Anesthesia Workstation)</h2>
+                <p>Thiết bị tích hợp gây mê hít và hỗ trợ thông khí cho bệnh nhân trong phẫu thuật.</p>
+                <ul>
+                    <li>Tích hợp ventilator cao cấp, monitor khí mê, oxy, CO2</li>
+                    <li>Hãng nổi bật: Dräger, GE Datex-Ohmeda, Mindray</li>
+                    <li>Ưu điểm: An toàn cao, kiểm soát chính xác độ sâu mê, giảm biến chứng hô hấp.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bàn mổ cơ điện thủy lực -->
+        <div class="card">
+            <img src="https://meditop.com.vn/uploads/images/anh-noi-dung/ban-mo-opt-301.jpg" alt="Bàn mổ cơ điện thủy lực">
+            <div class="card-content">
+                <h2>Bàn Mổ Cơ Điện Thủy Lực</h2>
+                <p>Bàn mổ đa năng điều chỉnh vị trí bằng điện và thủy lực, phù hợp mọi loại phẫu thuật.</p>
+                <ul>
+                    <li>Điều chỉnh độ cao, nghiêng, Trendelenburg, phụ kiện đa dạng</li>
+                    <li>Tải trọng lớn (250-400kg), tương thích C-arm</li>
+                    <li>Ưu điểm: Linh hoạt, ổn định, dễ vệ sinh, giảm mỏi cho bác sĩ phẫu thuật.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Đèn mổ LED -->
+        <div class="card">
+            <img src="https://vietnamcleanroom.com/vcr-media/22/8/22/chieu-sang-phong-mo.jpg" alt="Đèn mổ LED">
+            <div class="card-content">
+                <h2>Đèn Mổ LED</h2>
+                <p>Đèn phẫu thuật công nghệ LED cung cấp ánh sáng lạnh, không bóng và cường độ cao.</p>
+                <ul>
+                    <li>Độ chiếu sáng lên đến 160.000 Lux, điều chỉnh tiêu cự</li>
+                    <li>Tuổi thọ bóng LED > 60.000 giờ, không phát nhiệt</li>
+                    <li>Ưu điểm: Giảm mỏi mắt bác sĩ, hiển thị màu sắc chân thực, tiết kiệm điện.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Dao mổ điện -->
+        <div class="card">
+            <img src="https://meditop.com.vn/uploads/images/tin-tuc/thang-10-2025/dao-mo-cao-tan-zeus-400-02.jpg" alt="Dao mổ điện">
+            <div class="card-content">
+                <h2>Dao Mổ Điện (Electrosurgical Unit - ESU)</h2>
+                <p>Thiết bị sử dụng dòng điện cao tần để cắt và cầm máu trong phẫu thuật.</p>
+                <ul>
+                    <li>Chế độ Mono-polar và Bi-polar, công suất 100-400W</li>
+                    <li>Hãng phổ biến: Valleylab, ERBE, Zeus</li>
+                    <li>Ưu điểm: Cắt chính xác, cầm máu nhanh, giảm mất máu, hỗ trợ phẫu thuật nội soi.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Máy hút dịch -->
+        <div class="card">
+            <img src="https://drive.gianhangvn.com/image/new-hospivac-350-2065656j29408.jpg" alt="Máy hút dịch">
+            <div class="card-content">
+                <h2>Máy Hút Dịch Phẫu Thuật</h2>
+                <p>Máy hút dịch, máu và chất tiết trong quá trình phẫu thuật để giữ trường mổ sạch.</p>
+                <ul>
+                    <li>Lưu lượng hút lớn (40-60 L/phút), bình chứa 2-4 lít</li>
+                    <li>Có chế độ hút liên tục và gián đoạn</li>
+                    <li>Ưu điểm: Hoạt động êm, dễ di chuyển, lọc khuẩn, đảm bảo vô trùng.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 - Công ty TM Hitech. Trang thông tin thiết bị phòng mổ.</p>
+    </footer>
+
+    <!-- Nút Quay lại trang chủ (link đúng theo yêu cầu) -->
+    <a href="http://127.0.0.1:5501/index.html" class="back-button" title="Quay lại trang chủ">
+        <span>← Quay lại</span>
+    </a>
+
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiết Bị Nội Khoa Trong Y Tế - TM Hitech</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fa;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Header với logo */
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px 20px;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .logo img {
+            height: 80px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        .header-text {
+            text-align: left;
+            flex: 1;
+        }
+
+        .header-text h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        .header-text p {
+            font-size: 1.2em;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        /* Container các card */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card h2 {
+            color: #007bff;
+            margin-top: 0;
+        }
+
+        .card ul {
+            padding-left: 20px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #007bff;
+            color: white;
+            margin-top: 40px;
+        }
+
+        /* Nút Quay lại cố định */
+        .back-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .header-text {
+                text-align: center;
+            }
+            .header-text h1 {
+                font-size: 2em;
+            }
+            .logo img {
+                height: 60px;
+            }
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .back-button {
+                bottom: 20px;
+                right: 20px;
+                padding: 10px 16px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="https://via.placeholder.com/200x80/007bff/ffffff?text=TM+Hitech+Logo" 
+                     alt="Logo Công ty TM Hitech">
+                <!-- Thay bằng logo thật khi có: src="đường_dẫn_logo_thật.png" -->
+            </div>
+            <div class="header-text">
+                <h1>Thiết Bị Nội Khoa Trong Y Tế</h1>
+                <p>Các thiết bị chẩn đoán và theo dõi bệnh lý nội khoa phổ biến</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <div class="container">
+
+        <!-- Máy đo huyết áp -->
+        <div class="card">
+            <img src="https://microlife.com.vn/wp-content/uploads/2022/10/May-do-huyet-ap-Microlife-2-1024x682.jpg" alt="Máy đo huyết áp y tế chuyên dụng">
+            <div class="card-content">
+                <h2>Máy Đo Huyết Áp</h2>
+                <p>Thiết bị đo huyết áp tự động hoặc cơ, dùng cho theo dõi tăng huyết áp và bệnh tim mạch.</p>
+                <ul>
+                    <li>Loại: Bắp tay hoặc cổ tay, công nghệ đo dao động.</li>
+                    <li>Hãng phổ biến: Omron, Microlife, Beurer.</li>
+                    <li>Ưu điểm: Đo nhanh, chính xác, lưu trữ dữ liệu, cảnh báo rối loạn nhịp tim.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Máy điện tim ECG -->
+        <div class="card">
+            <img src="https://thietbiytegiabao.com.vn/products/1374815354may-dien-tim-3-can-contec-ecg-300g.JPG" alt="Máy điện tim ECG y tế">
+            <div class="card-content">
+                <h2>Máy Điện Tim (ECG)</h2>
+                <p>Ghi hoạt động điện tim để chẩn đoán rối loạn nhịp tim, nhồi máu cơ tim.</p>
+                <ul>
+                    <li>Số cần: 3-12 cần, màn hình hiển thị sóng tim.</li>
+                    <li>Hãng nổi bật: Contec, GE, Philips.</li>
+                    <li>Ưu điểm: Phân tích tự động, in báo cáo, theo dõi liên tục.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Máy siêu âm -->
+        <div class="card">
+            <img src="https://benhvienthucuc.vn/wp-content/uploads/2019/10/may-sieu-am-thai-5d-1.jpg" alt="Máy siêu âm y tế hiện đại">
+            <div class="card-content">
+                <h2>Máy Siêu Âm</h2>
+                <p>Sử dụng sóng siêu âm để chẩn đoán tim, bụng, tuyến giáp, mạch máu.</p>
+                <ul>
+                    <li>Công nghệ: 2D, 3D/4D, Doppler màu.</li>
+                    <li>Hãng phổ biến: GE, Philips, Mindray.</li>
+                    <li>Ưu điểm: An toàn, hình ảnh thời gian thực, không xâm lấn.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Monitor theo dõi bệnh nhân -->
+        <div class="card">
+            <img src="https://benhvienducgiang.com/images/companies/Admin/common/thong-tin-khoa-hoc/tim-hieu-dang-song-tren-monitor-theo-doi-benh-nhan1.jpg" alt="Monitor theo dõi bệnh nhân y tế">
+            <div class="card-content">
+                <h2>Monitor Theo Dõi Bệnh Nhân</h2>
+                <p>Theo dõi liên tục dấu hiệu sinh tồn như nhịp tim, huyết áp, SpO2.</p>
+                <ul>
+                    <li>Thông số: ECG, NIBP, SpO2, EtCO2.</li>
+                    <li>Hãng: Mindray, Philips, GE.</li>
+                    <li>Ưu điểm: Báo động sớm, lưu trữ dữ liệu, phù hợp khoa nội và ICU.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Máy đo đường huyết -->
+        <div class="card">
+            <img src="https://thegioixechaydien.com.vn/upload/hinhanh/may-do-duong-huyet-sinocare-safe-accu-tang-25-que-25-kim110.jpg" alt="Máy đo đường huyết y tế">
+            <div class="card-content">
+                <h2>Máy Đo Đường Huyết</h2>
+                <p>Thiết bị đo lượng đường trong máu cho bệnh nhân tiểu đường.</p>
+                <ul>
+                    <li>Công nghệ: Que thử enzyme, đo nhanh trong 5-10 giây.</li>
+                    <li>Hãng phổ biến: Accu-Chek, OneTouch, Sinocare.</li>
+                    <li>Ưu điểm: Dễ sử dụng tại nhà, kết nối app, theo dõi xu hướng.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 - Công ty TM Hitech. Trang thông tin thiết bị nội khoa trong y tế.</p>
+    </footer>
+
+    <!-- Nút Quay lại trang chủ -->
+    <a href="http://127.0.0.1:5501/index.html" class="back-button" title="Quay lại trang chủ">
+        <span>← Quay lại</span>
+    </a>
+
+</body>
+</html>

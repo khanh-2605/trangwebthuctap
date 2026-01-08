@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiết Bị Chẩn Đoán Hình Ảnh Y Tế</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fa;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        header p {
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 20px;
+        }
+        .card h2 {
+            color: #007bff;
+            margin-top: 0;
+        }
+        .card ul {
+            padding-left: 20px;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #007bff;
+            color: white;
+            margin-top: 40px;
+        }
+        /* Nút Quay lại cố định góc phải dưới */
+.back-button {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #007bff;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: #0056b3;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.back-button span {
+    display: inline-block;
+}
+
+/* Ẩn nút trên trang index.html nếu không muốn hiển thị (tùy chọn) */
+body.index-page .back-button {
+    display: none;
+}
+
+/* Responsive: nhỏ hơn trên mobile */
+@media (max-width: 768px) {
+    .back-button {
+        bottom: 20px;
+        right: 20px;
+        padding: 10px 16px;
+        font-size: 1em;
+    }
+}
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Thiết Bị Chẩn Đoán Hình Ảnh Y Tế</h1>
+        <p>Thông tin chi tiết về các thiết bị hiện đại trong lĩnh vực chẩn đoán hình ảnh</p>
+    </header>
+
+    <div class="container">
+        <!-- Máy chụp X-Quang -->
+        <div class="card">
+            <img src="https://thietbiytethienphuc.com/uploads/images/images/may-chup-x-quang-ky-thuat-so.jpg" alt="Máy chụp X-Quang kỹ thuật số">
+            <div class="card-content">
+                <h2>Máy Chụp X-Quang Kỹ Thuật Số</h2>
+                <p>Máy sử dụng tia X để tạo hình ảnh cấu trúc xương và một số mô mềm bên trong cơ thể.</p>
+                <ul>
+                    <li>Loại phổ biến: CR (gián tiếp) và DR (trực tiếp).</li>
+                    <li>Hình ảnh rõ nét, thời gian chụp nhanh (chỉ 5 giây với DR).</li>
+                    <li>Ưu điểm: Giảm liều tia X, dễ lưu trữ kỹ thuật số, hỗ trợ chẩn đoán xương khớp, phổi.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Máy siêu âm -->
+        <div class="card">
+            <img src="https://benhvienthucuc.vn/wp-content/uploads/2019/10/may-sieu-am-thai-5d-1.jpg" alt="Máy siêu âm y tế hiện đại">
+            <div class="card-content">
+                <h2>Máy Siêu Âm</h2>
+                <p>Sử dụng sóng âm tần số cao để tạo hình ảnh thời gian thực của cơ quan nội tạng.</p>
+                <ul>
+                    <li>Nguyên lý: Đầu dò phát và thu sóng siêu âm phản xạ từ mô.</li>
+                    <li>Có loại Doppler màu để đánh giá lưu lượng máu.</li>
+                    <li>Ưu điểm: An toàn (không tia X), chi phí thấp, theo dõi thai nhi, tim mạch, bụng.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Hệ thống máy nội soi -->
+        <div class="card">
+            <img src="http://tatthanhmed.com.vn/wp-content/uploads/2025/06/he-thong-noi-soi-tieu-hoa2.jpg" alt="Hệ thống nội soi tiêu hóa Olympus">
+            <div class="card-content">
+                <h2>Hệ Thống Máy Nội Soi</h2>
+                <p>Thiết bị ống mềm có camera để quan sát trực tiếp bên trong đường tiêu hóa hoặc các cơ quan khác.</p>
+                <ul>
+                    <li>Hãng phổ biến: Olympus EVIS X1, Fujifilm 7000.</li>
+                    <li>Công nghệ: NBI/BLI để phát hiện ung thư sớm, phóng đại cao.</li>
+                    <li>Ưu điểm: Chẩn đoán chính xác polyp, ung thư tiêu hóa, hỗ trợ can thiệp cắt polyp.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Hệ thống nội soi có từ trường (Capsule từ trường) -->
+        <div class="card">
+            <img src="http://tatthanhmed.com.vn/wp-content/uploads/2025/06/he-thong-noi-soi-tieu-hoa2.jpg" alt="Nội soi capsule từ trường (Magnetically Guided Capsule Endoscopy)">
+            <div class="card-content">
+                <h2>Hệ Thống Nội Soi Có Từ Trường (Capsule Từ Trường)</h2>
+                <p>Nội soi viên nang (capsule) được điều khiển bằng từ trường bên ngoài để quan sát ruột non hoặc dạ dày.</p>
+                <ul>
+                    <li>Công nghệ: Magnetically Guided Capsule Endoscopy (MGCE).</li>
+                    <li>Bệnh nhân nuốt viên nang có camera và nam châm, điều khiển từ ngoài.</li>
+                    <li>Ưu điểm: Không đau, kiểm soát vị trí chính xác, phù hợp khám ruột non khó tiếp cận.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <a href="http://127.0.0.1:5501/index.html" class="back-button" title="Quay lại trang chủ">
+    <span>← Quay lại</span>
+</a>
+    <footer>
+        <p>&copy; 2025 - Trang thông tin thiết bị chẩn đoán hình ảnh y tế. Thiết kế bởi Grok.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiết Bị Hồi Sức Cấp Cứu - TM Hitech</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fa;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Header với logo */
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px 20px;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .logo img {
+            height: 80px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        .header-text {
+            text-align: left;
+            flex: 1;
+        }
+
+        .header-text h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        .header-text p {
+            font-size: 1.2em;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        /* Container các card */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card h2 {
+            color: #007bff;
+            margin-top: 0;
+        }
+
+        .card ul {
+            padding-left: 20px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #007bff;
+            color: white;
+            margin-top: 40px;
+        }
+
+        /* Nút Quay lại cố định */
+        .back-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .header-text {
+                text-align: center;
+            }
+            .header-text h1 {
+                font-size: 2em;
+            }
+            .logo img {
+                height: 60px;
+            }
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .back-button {
+                bottom: 20px;
+                right: 20px;
+                padding: 10px 16px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="https://via.placeholder.com/200x80/007bff/ffffff?text=TM+Hitech+Logo" 
+                     alt="Logo Công ty TM Hitech">
+                <!-- Thay bằng logo thật: src="https://yourwebsite.com/logo-tm-hitech.png" -->
+            </div>
+            <div class="header-text">
+                <h1>Thiết Bị Hồi Sức Cấp Cứu</h1>
+                <p>Các thiết bị hiện đại hỗ trợ cứu sống và theo dõi bệnh nhân nặng</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <div class="container">
+
+        <!-- Máy hỗ trợ thở (Ventilator) -->
+        <div class="card">
+            <img src="https://suckhoedoisong.qltns.mediacdn.vn/thumb_w/1200/324455921873985536/2021/7/31/c3-1627742392641-1627742392766700885276-0-0-378-605-crop-1627743842210121158809.png" alt="Máy hỗ trợ thở">
+            <div class="card-content">
+                <h2>Máy Hỗ Trợ Thở (Ventilator)</h2>
+                <p>Thiết bị thay thế hoặc hỗ trợ chức năng hô hấp cho bệnh nhân không thể tự thở.</p>
+                <ul>
+                    <li>Chế độ thở: CMV, AC, SIMV, CPAP, BiPAP, HFOV...</li>
+                    <li>Hãng nổi bật: Dräger, Hamilton, GE, Mindray</li>
+                    <li>Ưu điểm: Điều khiển chính xác thể tích, áp lực, oxy; báo động thông minh; phù hợp ICU, cấp cứu.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Máy thở xách tay -->
+        <div class="card">
+            <img src="https://suckhoedoisong.qltns.mediacdn.vn/thumb_w/1200/324455921873985536/2021/7/31/c3-1627742392641-1627742392766700885276-0-0-378-605-crop-1627743842210121158809.png" alt="Máy thở xách tay">
+            <div class="card-content">
+                <h2>Máy Thở Xách Tay (Portable Ventilator)</h2>
+                <p>Máy thở nhỏ gọn dùng trong vận chuyển bệnh nhân, cấp cứu ngoại viện.</p>
+                <ul>
+                    <li>Pin lâu (4-8 giờ), trọng lượng nhẹ (<5kg)</li>
+                    <li>Chế độ thở cơ bản: CMV, AC, SIMV, CPAP</li>
+                    <li>Ưu điểm: Dễ mang theo xe cứu thương, khu vực thiên tai, chuyển viện liên bệnh viện.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Monitor theo dõi bệnh nhân -->
+        <div class="card">
+            <img src="https://suckhoedoisong.qltns.mediacdn.vn/thumb_w/1200/324455921873985536/2021/7/31/c3-1627742392641-1627742392766700885276-0-0-378-605-crop-1627743842210121158809.png" alt="Monitor theo dõi bệnh nhân">
+            <div class="card-content">
+                <h2>Monitor Theo Dõi Bệnh Nhân</h2>
+                <p>Thiết bị theo dõi liên tục các dấu hiệu sinh tồn của bệnh nhân nặng.</p>
+                <ul>
+                    <li>Thông số: ECG, SpO2, NIBP, EtCO2, Nhiệt độ, IBP (tùy model)</li>
+                    <li>Màn hình màu lớn, lưu trữ xu hướng dữ liệu</li>
+                    <li>Ưu điểm: Báo động sớm bất thường, hỗ trợ quyết định điều trị nhanh tại ICU, phòng mổ.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Máy theo dõi độ sâu gây mê và an thần -->
+        <div class="card">
+            <img src="https://suckhoedoisong.qltns.mediacdn.vn/thumb_w/1200/324455921873985536/2021/7/31/c3-1627742392641-1627742392766700885276-0-0-378-605-crop-1627743842210121158809.png" alt="Máy theo dõi độ sâu gây mê">
+            <div class="card-content">
+                <h2>Máy Theo Dõi Độ Sâu Gây Mê Và An Thần (Depth of Anesthesia Monitor)</h2>
+                <p>Đo lường mức độ ý thức và độ sâu gây mê bằng chỉ số BIS hoặc Entropy.</p>
+                <ul>
+                    <li>Công nghệ: BIS (Bispectral Index), Entropy, PSI</li>
+                    <li>Hãng phổ biến: Medtronic (BIS), GE (Entropy), Masimo (SedLine)</li>
+                    <li>Ưu điểm: Giảm nguy cơ tỉnh trong mổ, tối ưu liều thuốc mê, hồi tỉnh nhanh hơn.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 - Công ty TM Hitech. Trang thông tin thiết bị hồi sức cấp cứu.</p>
+    </footer>
+
+    <!-- Nút Quay lại trang chủ -->
+    <a href="http://127.0.0.1:5501/index.html" class="back-button" title="Quay lại trang chủ">
+        <span>← Quay lại</span>
+    </a>
+
+</body>
+</html>

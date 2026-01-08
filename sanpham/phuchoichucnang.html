@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiết Bị Phục Hồi Chức Năng - TM Hitech</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fa;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Header với logo */
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px 20px;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .logo img {
+            height: 80px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        .header-text {
+            text-align: left;
+            flex: 1;
+        }
+
+        .header-text h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        .header-text p {
+            font-size: 1.2em;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        /* Container các card */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card h2 {
+            color: #007bff;
+            margin-top: 0;
+        }
+
+        .card ul {
+            padding-left: 20px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #007bff;
+            color: white;
+            margin-top: 40px;
+        }
+
+        /* Nút Quay lại cố định */
+        .back-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .header-text {
+                text-align: center;
+            }
+            .header-text h1 {
+                font-size: 2em;
+            }
+            .logo img {
+                height: 60px;
+            }
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .back-button {
+                bottom: 20px;
+                right: 20px;
+                padding: 10px 16px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="https://via.placeholder.com/200x80/007bff/ffffff?text=TM+Hitech+Logo" 
+                     alt="Logo Công ty TM Hitech">
+                <!-- Thay bằng logo thật khi có: src="đường_dẫn_logo_thật.png" -->
+            </div>
+            <div class="header-text">
+                <h1>Thiết Bị Phục Hồi Chức Năng</h1>
+                <p>Các thiết bị hiện đại hỗ trợ phục hồi sau chấn thương hoặc bệnh lý</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <div class="container">
+
+        <!-- Hệ thống tập phục hồi chức năng toàn thân -->
+        <div class="card">
+            <img src="https://media-cldnry.s-nbcnews.com/image/upload/newscms/2017_07/1906431/170217-exoskeleton-mn-1810.jpg" alt="Hệ thống tập phục hồi chức năng toàn thân">
+            <div class="card-content">
+                <h2>Hệ Thống Tập Phục Hồi Chức Năng Toàn Thân</h2>
+                <p>Hệ thống robot hỗ trợ phục hồi toàn thân, như exoskeleton, giúp bệnh nhân tập đi và cải thiện vận động.</p>
+                <ul>
+                    <li>Công nghệ: Hỗ trợ lực điện, cảm biến theo dõi tiến độ.</li>
+                    <li>Hãng phổ biến: Ekso Bionics, ReWalk, Hocoma.</li>
+                    <li>Ưu điểm: Tăng cường sức mạnh cơ, cải thiện tư thế, phù hợp sau đột quỵ hoặc chấn thương tủy sống.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Máy phục hồi chức năng chi trên chi dưới -->
+        <div class="card">
+            <img src="https://static.gooecloud.com/upload/img/GY569917047153/rehab-bike-for-upper-and-lower-limbs-rehamoto-lgt-5100p-2.jpg?x-oss-process=image/format,webp/quality,Q_100" alt="Máy phục hồi chức năng chi trên chi dưới">
+            <div class="card-content">
+                <h2>Máy Phục Hồi Chức Năng Chi Trên Chi Dưới</h2>
+                <p>Máy tập chủ động-thụ động cho tay và chân, hỗ trợ phục hồi sau tai biến hoặc chấn thương.</p>
+                <ul>
+                    <li>Chế độ: Active-Passive Trainer (APT), điều chỉnh tốc độ và lực.</li>
+                    <li>Hãng phổ biến: Longest Medical, MOTOmed, Biodex.</li>
+                    <li>Ưu điểm: Cải thiện phạm vi vận động, tăng cường cơ bắp, theo dõi dữ liệu qua màn hình.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Thiết bị luyện tập chi trên và cơ thân mình -->
+        <div class="card">
+            <img src="https://haiminhtsc.vn/wp-content/uploads/2021/06/May_phuc_hoi_chuc_nang_chi_tren_chi_duoi_01.png" alt="Thiết bị luyện tập chi trên và cơ thân mình">
+            <div class="card-content">
+                <h2>Thiết Bị Luyện Tập Chi Trên Và Cơ Thân Mình</h2>
+                <p>Thiết bị hỗ trợ tay robot hoặc giá đỡ động để tập tay và thân trên, dành cho bệnh nhân yếu cơ.</p>
+                <ul>
+                    <li>Công nghệ: Hỗ trợ lực, cảm biến lực kéo, tích hợp game phục hồi.</li>
+                    <li>Hãng phổ biến: Syrebo, Armeo, InMotion.</li>
+                    <li>Ưu điểm: Tăng cường sức nắm, cải thiện phối hợp, phù hợp phục hồi sau chấn thương vai hoặc thần kinh.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 - Công ty TM Hitech. Trang thông tin thiết bị phục hồi chức năng.</p>
+    </footer>
+
+    <!-- Nút Quay lại trang chủ -->
+    <a href="http://127.0.0.1:5501/index.html" class="back-button" title="Quay lại trang chủ">
+        <span>← Quay lại</span>
+    </a>
+
+</body>
+</html>

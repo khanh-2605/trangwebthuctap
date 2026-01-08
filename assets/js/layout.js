@@ -47,3 +47,4 @@ window.addEventListener("scroll", () => {
     const header = document.querySelector(".header-fixed");
     if (header) header.classList.toggle("shrink", window.scrollY > 80);
 });
+

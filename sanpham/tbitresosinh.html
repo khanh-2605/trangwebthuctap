@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiết Bị Chuyên Khoa Sản - Nhi - TM Hitech</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fa;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Header với logo */
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px 20px;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .logo img {
+            height: 80px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        .header-text {
+            text-align: left;
+            flex: 1;
+        }
+
+        .header-text h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        .header-text p {
+            font-size: 1.2em;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        /* Container các card */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card h2 {
+            color: #007bff;
+            margin-top: 0;
+        }
+
+        .card ul {
+            padding-left: 20px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #007bff;
+            color: white;
+            margin-top: 40px;
+        }
+
+        /* Nút Quay lại cố định */
+        .back-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .header-text {
+                text-align: center;
+            }
+            .header-text h1 {
+                font-size: 2em;
+            }
+            .logo img {
+                height: 60px;
+            }
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .back-button {
+                bottom: 20px;
+                right: 20px;
+                padding: 10px 16px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="https://via.placeholder.com/200x80/007bff/ffffff?text=TM+Hitech+Logo" 
+                     alt="Logo Công ty TM Hitech">
+                <!-- Thay bằng logo thật khi có: src="đường_dẫn_logo_thật.png" -->
+            </div>
+            <div class="header-text">
+                <h1>Thiết Bị Chuyên Khoa Sản - Nhi</h1>
+                <p>Các thiết bị hiện đại hỗ trợ chăm sóc mẹ và bé an toàn</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <div class="container">
+
+        <!-- Lồng ấp trẻ sơ sinh -->
+        <div class="card">
+            <img src="https://quangduongmed.com/upload/images/4-long-ap-tre-so-sinh-1.jpg" alt="Lồng ấp trẻ sơ sinh hiện đại">
+            <div class="card-content">
+                <h2>Lồng Ấp Trẻ Sơ Sinh (Infant Incubator)</h2>
+                <p>Môi trường kín kiểm soát nhiệt độ, độ ẩm và oxy dành cho trẻ sinh non hoặc yếu.</p>
+                <ul>
+                    <li>Kiểm soát chính xác nhiệt độ (30-37°C), độ ẩm lên đến 90%.</li>
+                    <li>Hãng phổ biến: Dräger, GE Healthcare, Atom Medical.</li>
+                    <li>Ưu điểm: Giảm nguy cơ nhiễm khuẩn, theo dõi liên tục, dễ tiếp cận chăm sóc.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Giường sưởi ấm cho trẻ -->
+        <div class="card">
+            <img src="https://quangduongmed.com/upload/image/HKN-93C%20qdmed.jpg" alt="Giường sưởi ấm trẻ sơ sinh (Radiant Warmer)">
+            <div class="card-content">
+                <h2>Giường Sưởi Ấm Trẻ Sơ Sinh (Radiant Warmer)</h2>
+                <p>Thiết bị sưởi ấm mở bằng tia hồng ngoại, dùng cho hồi sức và chăm sóc sơ sinh ngay sau sinh.</p>
+                <ul>
+                    <li>Chế độ thủ công/tự động, báo động nhiệt độ, tích hợp monitor.</li>
+                    <li>Hãng phổ biến: NingBo David, GE, Dräger.</li>
+                    <li>Ưu điểm: Tiếp cận dễ dàng để can thiệp cấp cứu, sưởi ấm nhanh, an toàn da bé.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Nôi sơ sinh -->
+        <div class="card">
+            <img src="https://bizweb.dktcdn.net/100/515/519/files/thiet-ke-noi-tre-so-sinh.jpg?v=1719303114903" alt="Nôi sơ sinh bệnh viện hiện đại">
+            <div class="card-content">
+                <h2>Nôi Sơ Sinh</h2>
+                <p>Nôi chuyên dụng cho trẻ sơ sinh khỏe mạnh tại phòng hậu sản hoặc khoa nhi.</p>
+                <ul>
+                    <li>Chất liệu trong suốt (acrylic/PC), bánh xe khóa, điều chỉnh độ cao.</li>
+                    <li>Thiết kế hiện đại, dễ vệ sinh, chống va đập.</li>
+                    <li>Ưu điểm: An toàn, tiện lợi cho mẹ chăm bé, tích hợp khay đựng đồ.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 - Công ty TM Hitech. Trang thông tin thiết bị chuyên khoa sản - nhi.</p>
+    </footer>
+
+    <!-- Nút Quay lại trang chủ -->
+    <a href="http://127.0.0.1:5501/index.html" class="back-button" title="Quay lại trang chủ">
+        <span>← Quay lại</span>
+    </a>
+
+</body>
+</html>

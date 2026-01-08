@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiết Bị Y Tế - Công Ty Cổ Phần Thiết Bị Công Nghệ Cao TM</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            padding-bottom: 60px; /* Để footer không che nội dung */
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+        }
+        nav {
+            background-color: #0056b3;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        section {
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 1200px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        section h2 {
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .product-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .product {
+            flex: 1 1 300px;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+        .product h3 {
+            margin-top: 0;
+            color: #0056b3;
+        }
+        .product img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .back-btn {
+            position: fixed;
+            bottom: 70px;
+            right: 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 50px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            cursor: pointer;
+            z-index: 1000;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        .back-btn:hover {
+            background-color: #0056b3;
+        }
+        footer {
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Công Ty Cổ Phần Thiết Bị Công Nghệ Cao TM</h1>
+        <p>Cung cấp thông tin về các thiết bị y tế chất lượng cao</p>
+    </header>
+
+    <nav>
+        <a href="#all">Xem Tất Cả</a>
+        <a href="#gia-dinh">Thiết Bị Y Tế Gia Đình</a>
+        <a href="#vat-tu">Vật Tư Y Tế</a>
+        <a href="#dung-cu-phau-thuat">Dụng Cụ Phẫu Thuật</a>
+        <a href="#thu-y">Thiết Bị Y Tế Thú Y</a>
+    </nav>
+
+    <section id="intro">
+        <h2>Giới Thiệu</h2>
+        <p>Công ty chúng tôi chuyên cung cấp các thiết bị y tế tiên tiến, đảm bảo chất lượng và an toàn cho người sử dụng. Dưới đây là thông tin chi tiết về các loại sản phẩm.</p>
+    </section>
+
+    <section id="gia-dinh" class="product-section">
+        <h2>Thiết Bị Y Tế Gia Đình</h2>
+        <div class="product-list">
+            <div class="product">
+                <img src="https://cdn.thewirecutter.com/wp-content/media/2025/01/BEST-HOME-BLOOD-PRESSURE-MONITORS-2048px-9639.jpg" alt="Máy Đo Huyết Áp">
+                <h3>Máy Đo Huyết Áp</h3>
+                <p>Thiết bị đo huyết áp tại nhà, dễ sử dụng, chính xác cao.</p>
+            </div>
+            <div class="product">
+                <img src="https://i0.wp.com/post.healthline.com/wp-content/uploads/2020/09/diabetes-blood-glucose-meter-1296x728-header.jpg?w=1155&h=1528" alt="Máy Đo Đường Huyết">
+                <h3>Máy Đo Đường Huyết</h3>
+                <p>Giúp theo dõi lượng đường trong máu một cách nhanh chóng.</p>
+            </div>
+            <div class="product">
+                <img src="https://images.squarespace-cdn.com/content/v1/6487334be849e87dffd73f5c/1707805758329-Q45VLD8BEKOQTNWQ3SBH/little-boy-using-steam-inhaler-nebulizer-health-medical-care.jpg" alt="Máy Xông Mũi Họng">
+                <h3>Máy Xông Mũi Họng</h3>
+                <p>Hỗ trợ điều trị các bệnh về đường hô hấp tại gia đình.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="vat-tu" class="product-section">
+        <h2>Vật Tư Y Tế</h2>
+        <div class="product-list">
+            <div class="product">
+                <img src="https://m.media-amazon.com/images/I/710+zHUl8UL._AC_UF894,1000_QL80_.jpg" alt="Băng Gạc">
+                <h3>Băng Gạc</h3>
+                <p>Vật liệu y tế cơ bản để băng bó vết thương.</p>
+            </div>
+            <div class="product">
+                <img src="https://spiritmedical.com/wp-content/uploads/2021/06/Adult_Type_-IIR_Medical_Face_Mask_blue.jpg" alt="Khẩu Trang Y Tế">
+                <h3>Khẩu Trang Y Tế</h3>
+                <p>Bảo vệ sức khỏe, chống lây lan bệnh tật.</p>
+            </div>
+            <div class="product">
+                <img src="https://img.uline.com/is/image/uline/S-9643X?$Mobile_Zoom$" alt="Găng Tay Y Tế">
+                <h3>Găng Tay Y Tế</h3>
+                <p>Sử dụng trong các thủ thuật y tế để đảm bảo vệ sinh.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="dung-cu-phau-thuat" class="product-section">
+        <h2>Dụng Cụ Phẫu Thuật</h2>
+        <div class="product-list">
+            <div class="product">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Mayo_surgical_scissors.jpg" alt="Kéo Phẫu Thuật">
+                <h3>Kéo Phẫu Thuật</h3>
+                <p>Dụng cụ cắt chính xác trong phẫu thuật.</p>
+            </div>
+            <div class="product">
+                <img src="https://www.wexlersurgical.com/images/AL2250_12_TN.jpg" alt="Kẹp Phẫu Thuật">
+                <h3>Kẹp Phẫu Thuật</h3>
+                <p>Sử dụng để kẹp mạch máu hoặc mô.</p>
+            </div>
+            <div class="product">
+                <img src="https://cdn.prod.website-files.com/64c8b8901ad20c3518e174ff/66d87c22e670918522a6c636_Blog%20Header%20(2).png" alt="Dao Mổ">
+                <h3>Dao Mổ</h3>
+                <p>Dao chuyên dụng cho các ca phẫu thuật.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="thu-y" class="product-section">
+        <h2>Thiết Bị Y Tế Thú Y</h2>
+        <div class="product-list">
+            <div class="product">
+                <img src="https://m.media-amazon.com/images/I/71XolsLg-DL._AC_UF894,1000_QL80_.jpg" alt="Máy Siêu Âm Thú Y">
+                <h3>Máy Siêu Âm Thú Y</h3>
+                <p>Thiết bị chẩn đoán hình ảnh cho động vật.</p>
+            </div>
+            <div class="product">
+                <img src="https://m.media-amazon.com/images/I/61RWOpPEiTL._AC_UF1000,1000_QL80_.jpg" alt="Bơm Tiêm Thú Y">
+                <h3>Bơm Tiêm Thú Y</h3>
+                <p>Dụng cụ tiêm thuốc cho thú cưng và gia súc.</p>
+            </div>
+            <div class="product">
+                <img src="https://www.suntechmed.com/images/products/Vet40/Vet40-Facing-Right-Web-min.png" alt="Máy Đo Nhịp Tim Thú Y">
+                <h3>Máy Đo Nhịp Tim Thú Y</h3>
+                <p>Theo dõi sức khỏe tim mạch cho động vật.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nút Quay Lại dẫn về trang index.html -->
+    <a href="http://127.0.0.1:5501/index.html" class="back-btn">← Quay lại</a>
+
+    <footer>
+        <p>&copy; 2026 Công Ty Cổ Phần Thiết Bị Công Nghệ Cao TM. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Lọc sản phẩm khi click vào menu
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = this.getAttribute('href').substring(1);
+                document.querySelectorAll('.product-section').forEach(section => {
+                    if (target === 'all') {
+                        section.style.display = 'block';
+                    } else if (section.id === target) {
+                        section.style.display = 'block';
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
