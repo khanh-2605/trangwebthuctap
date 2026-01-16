@@ -151,28 +151,41 @@
             background: #002244;
         }
 
-        /* Pagination */
-        .pagination {
-            text-align: center;
-            margin: 40px 0;
-        }
-        .pagination a {
-            display: inline-block;
-            width: 35px;
-            height: 35px;
-            line-height: 35px;
-            margin: 0 5px;
-            background: #fff;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            color: #333;
-            text-decoration: none;
-        }
-        .pagination a.active {
-            background: #003366;
-            color: #fff;
-            border-color: #003366;
-        }
+           /*panination*/
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin: 20px 0;
+    }
+    
+    .pagination a {
+        padding: 8px 14px;
+        text-decoration: none;
+        color: #333;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        transition: all 0.2s;
+    }
+    
+    .pagination a:hover {
+        background-color: #f0f0f0;
+    }
+    
+    .pagination a.active {
+        background-color: #0066cc;
+        color: white;
+        border-color: #0066cc;
+        cursor: default;
+    }
+    
+    /* Nút prev/next có thể làm mờ hơn khi không dùng được */
+    .pagination a.disabled {
+        color: #aaa;
+        border-color: #ddd;
+        background-color: #f9f9f9;
+        cursor: not-allowed;
+    }
         /* Tiêu đề tin tức lớn, đậm, màu đen */
 .news-title {
     font-size: 20px;
@@ -373,19 +386,13 @@
                     </div>
 
                     <!-- Pagination -->
-                    <div class="pagination">
-                        <a href="#" class="active">1</a>
-                        <a href="#">2</a>
-                        <a href="#">3</a>
-                        <a href="#">4</a>
-                        <a href="#">5</a>
-                        <a href="#">6</a>
-                        <a href="#">7</a>
-                        <a href="#">8</a>
-                        <a href="#">>></a>
+                     <div class="pagination">
+                        <a href="#" data-page="prev">&lt;&lt;</a>
+                        <a href="news.html" data-page="1" class="active">1</a>
+                        <a href="news2.html" data-page="2">2</a>  <!-- thêm bao nhiêu trang cũng được -->
+                        <a href="#" data-page="next">&gt;&gt;</a>
                     </div>
                 </div>
-
                 <!-- RIGHT - Sidebar -->
                 <aside class="content-right" id="sidebar-include"></aside>
             </section>
@@ -395,5 +402,87 @@
     </main>
 
     <script src="../assets/js/layout.js"></script>
+    <script>
+          // Tự động highlight trang hiện tại khi load trang
+document.addEventListener('DOMContentLoaded', function() {
+    const currentPage = window.location.pathname.split('/').pop() || 'news.html';
+    
+    document.querySelectorAll('.pagination a[data-page]').forEach(link => {
+        const page = link.getAttribute('data-page');
+        
+        // Chỉ highlight các số trang (bỏ qua prev/next)
+        if (page !== 'prev' && page !== 'next') {
+            link.classList.remove('active');
+            
+            if (link.getAttribute('href') === currentPage) {
+                link.classList.add('active');
+            }
+        }
+    });
+    
+    // Optional: Disable nút prev/next khi không dùng được
+    updatePrevNextState();
+});
+
+function updatePrevNextState() {
+    const current = document.querySelector('.pagination a.active');
+    if (!current) return;
+    
+    const currentPage = current.getAttribute('data-page');
+    
+    const prevBtn = document.querySelector('[data-page="prev"]');
+    const nextBtn = document.querySelector('[data-page="next"]');
+    
+    // Disable prev nếu đang ở trang 1
+    if (currentPage === '1') {
+        prevBtn.classList.add('disabled');
+    } else {
+        prevBtn.classList.remove('disabled');
+    }
+    
+    // Disable next nếu đang ở trang cuối (hiện tại là 2)
+    if (currentPage === '2') {
+        nextBtn.classList.add('disabled');
+    } else {
+        nextBtn.classList.remove('disabled');
+    }
+}
+
+// Xử lý click tất cả các nút
+document.querySelectorAll('.pagination a').forEach(link => {
+    link.addEventListener('click', function(e) {
+        const page = this.getAttribute('data-page');
+        
+        // Không cho click nếu nút bị disable
+        if (this.classList.contains('disabled')) {
+            e.preventDefault();
+            return;
+        }
+        
+        // Xử lý nút Prev
+        if (page === 'prev') {
+            e.preventDefault();
+            const current = document.querySelector('.pagination a.active');
+            if (current && current.getAttribute('data-page') === '2') {
+                window.location.href = 'news.html';
+            }
+            // Nếu đang ở trang 1 thì không làm gì (hoặc có thể alert("Đã ở trang đầu"))
+        }
+        
+        // Xử lý nút Next
+        else if (page === 'next') {
+            e.preventDefault();
+            const current = document.querySelector('.pagination a.active');
+            if (current && current.getAttribute('data-page') === '1') {
+                window.location.href = 'news2.html';
+            }
+            // Nếu đang ở trang 2 thì không làm gì
+        }
+        
+        // Các số trang (1,2,3...) để mặc định href tự xử lý
+        // Không cần code thêm vì đã có href trong HTML
+    });
+});
+    </script>
 </body>
 </html>
